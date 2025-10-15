@@ -1,0 +1,406 @@
+¡Perfecto! Te propongo un **plan ultra‑detallado, accionable y ordenado por fases** para llevar de 0 a 1 (y luego a 10) la presencia digital de una empresa de construcción/autónomo en España. Está pensado para alguien con tu perfil (programación + marketing), con checklists, playbooks, ejemplos y métricas concretas.
+
+> **Objetivo macro (Nord Star):** generar **leads cualificados y rentables** (reformas, obra nueva, rehabilitación, etc.) con **CPA controlado**, **tasa de cierre alta** y **margen bruto protegido**, asegurando cumplimiento legal y una infraestructura medible y escalable.
+
+---
+
+## 0) Diagnóstico estratégico (Semana 1)
+
+**0.1 Propuesta de valor & posicionamiento**
+
+* Segmentos: residencial (reformas integrales, cocina/baño, fachadas, cubiertas), promotor/arquitecto, retail/hostelería, comunidades de propietarios.
+* Diferenciadores posibles: garantía >2 años, cumplimiento de plazos con penalización, limpieza fin de obra, comunicación semanal con fotos, seguro de RC visible, certificaciones, gestión de licencias incluida.
+* **Mapa ICP** (ideal customer profile):
+
+  * Geo: radio de 30–60 km desde base (servicio local; ver sección GBP).
+  * Ticket medio, urgencia, sensibilidad a precio, tipo de inmueble, edad del inmueble, motivador (eficiencia energética/estética/valor de reventa).
+* **Mensaje central (1‑liner):** “Reformas integrales en [Ciudad] con **plazos garantizados**, presupuesto cerrado y **cero sorpresas**”.
+
+**0.2 Objetivos y KPIs (12 meses)**
+
+* Tráfico orgánico local: +X/mes → **leads** (formularios + llamadas + WhatsApp) con **CR web ≥ 7–12%**.
+* **CPA blended ≤ 6–10% del ticket medio**.
+* **Tasa de cierre comercial ≥ 30–45%** (post‑cualificación).
+* **Reseñas**: 4,7★+ (≥ 60 reseñas en 6–9 meses).
+* **NPS** ≥ 60 con máquina de referidos.
+
+**0.3 Investigación rápida del mercado (procedimiento)**
+
+* Lista de 15 competidores en Google Map Pack y orgánico para “[reformas integrales + ciudad]”, “[reformas baño + ciudad]”.
+* Tabla con: categorías de GBP, nº de reseñas, rating, USPs, precios visibles, velocidad web, contenido y casos.
+* Gap analysis: ¿quién gana en Map Pack? ¿por qué? (reseñas, fotos, categorías, proximidad, consistencia NAP…).
+
+---
+
+## 1) Infraestructura y marca (Semanas 1–3)
+
+**1.1 Dominio, correo y seguridad**
+
+* Dominio: `marcaobra.es` o `marcaconstruccion.es` (corto y memorizable).
+* Correo: Google Workspace u O365 (firma con CTA reseñas).
+* **DNS**: SPF, DKIM, DMARC (p=quarantine→reject a 90 días), BIMI opcional (mejora deliverability).
+* **WAF/CDN**: Cloudflare (DDoS, HTTP/2, HSTS, TLS 1.2+).
+* Copias: diarias + retención 30 días mín.
+
+**1.2 Identidad visual**
+
+* Logo simple (negro/gris + acento), tipografías del sistema (Inter/Roboto) para rendimiento, paleta sobria.
+* Manual mínimo: usos de logo, colores, tono, plantillas de obra (carteles, chalecos, furgoneta).
+
+**1.3 Web + stack (elige una de estas dos rutas)**
+
+* **Rápida y robusta sin devops pesado:** **Webflow** + CMS nativo + formulario nativo + Make/Zapier → CRM.
+* **Control total y SEO técnico de lujo:** **Next.js** (App Router) + **headless CMS** (Sanity/Strapi) + Vercel + imágenes optimizadas (AVIF/WebP), **INP** < 200 ms, LCP < 2,5 s.
+
+  * Core Web Vitals y accesibilidad WCAG 2.2 AA (teclado, contraste, labels).
+
+**Arquitectura de la web (sitemap mínimo)**
+
+* Home (propuesta de valor + prueba social + CTA llamada/WhatsApp).
+* Servicios (listado) + **páginas por servicio**: reformas integrales, baños, cocinas, fachadas, cubiertas, obra nueva, impermeabilizaciones.
+* **Páginas por zona** (únicas, no thin content): “Reformas en [Barrio/Ciudad]”.
+* Casos/portfolio (antes‑después, métricas, testimonios, fotos propias).
+* Quiénes somos (equipo, licencias, seguros).
+* Blog/Guías (SEO informacional) — se implementará tras disponer de backend.
+* Contacto (formulario + teléfono + WhatsApp + horario).
+* Legal: Aviso Legal, Privacidad, Cookies (consentimiento; ver legal abajo).
+
+**1.4 Analítica & consentimiento**
+
+* **GA4 + Google Ads** con **Consent Mode v2** (obligatorio en UE para mantener medición/modelado con consentimiento). Implementa banner CMP compatible y gtags con estados `ad_storage` / `analytics_storage`. (Ver soporte oficial de Google sobre Consent Mode y adaptación regulatoria). ([Google Help][1])
+* **Search Console** y **Bing Webmaster**.
+* **Call tracking** (número dinámico en web) + evento “call” y “whatsapp_click”.
+* Dashboard (Looker Studio) con CPA por canal y margen.
+
+**1.5 CRM & operaciones**
+
+* **Ligero y rápido:** HubSpot (free → Starter) o Pipedrive.
+* Pipeline recomendado: *Nuevo lead* → *Cualificado* → *Visita/Medición* → *Presupuesto enviado* → *Negociación* → *Ganado* / *Perdido*.
+* WhatsApp Business API (360dialog/Twilio/MessageBird) para respuestas automáticas, recordatorios y solicitud de reseñas con consentimiento.
+
+**1.6 Cumplimiento y normativa clave (España)**
+
+* **Cookies/LSSI y RGPD:** aplica la **Guía de cookies de la AEPD** (consentimiento granular, no pre‑marcado, rechazo tan fácil como aceptar, segunda capa con detalle). ([AEPD][2])
+* **Google Business Profile (empresas de área de servicio):** define áreas (hasta 20) y no superes aprox. 2 h de conducción desde tu base. ([Google Help][3])
+* **Apple Business Connect:** crea y verifica ficha en Apple Maps (gratis) para captar tráfico iOS. ([Apple][4])
+* **Facturación electrónica / Verifactu (horizonte):** la **Ley 18/2022 (Crea y Crece)** prevé obligatoriedad B2B; plazos concretos ligados a desarrollo reglamentario. Según prensa económica (Feb 2025), **grandes** (>8M€) desde **2026** y obligaciones “Verifactu” también 2026, con posibles prórrogas. Revisa calendario antes de elegir software de facturación. ([Cinco Días][5])
+* **Programas de ayudas (Kit Digital/Consulting):** consulta AceleraPyme y Red.es; 2025 sigue habiendo convocatorias y cierres por segmentos. ([acelerapyme.gob.es][6])
+
+---
+
+## 2) SEO local + Fichas (Semanas 2–5)
+
+**2.1 Google Business Profile (GBP)**
+
+* Categoría primaria: p.ej., *Contractor*, *Empresa de reformas* (elige la más cercana a principal servicio).
+* Secundarias: reformas de cocinas, baños, tejados, impermeabilización…
+* **Área de servicio** según reglas (hasta 20 zonas; ≤ 2h conducción). ([Google Help][3])
+* NAP consistente (nombre, teléfono, web).
+* Fotos reales: exterior, interior, equipo, obra, vehículos. Añade 5–10/mes.
+* **Productos/Servicios** con descripciones y precios “desde”.
+* **Posts**: ofertas, casos, “antes‑después” cada 7–14 días.
+* Activa **mensajería** y **reservas/solicitud presupuesto**.
+
+**2.2 Apple Business Connect & Bing Places**
+
+* Replica NAP, fotos y acciones (en Apple, “Acciones personalizadas” → WhatsApp, Llamar, Pedir presupuesto). ([Apple][4])
+
+**2.3 Citaciones/directorios (España)**
+
+* Páginas Amarillas, QDQ, **Habitissimo** (selecciona categorías rentables), Houzz ES, Yelp ES, Bing, Facebook, Instagram, LinkedIn.
+* Consistencia absoluta del NAP; evita duplicados.
+
+**2.4 Reseñas (máquina de reputación)**
+
+* SOP post‑obra: al entregar, tarjeta con QR a reseñas + SMS/WhatsApp 24 h después + email a 3 y 10 días.
+* Plantilla WhatsApp:
+
+  > “Hola, soy [Nombre] de [Marca]. Gracias por confiar en nosotros en la reforma de [zona]. ¿Nos ayudas con una reseña? [enlace GBP]. Tu comentario nos hace crecer 🙌”.
+
+**2.5 SEO on‑page**
+
+* **Keyword map** por servicio y por zona.
+* H1 único, title ≤ 60, meta desc persuasiva, **FAQ** con **FAQPage** schema.
+* **Schema JSON‑LD**: `LocalBusiness`/`HomeAndConstructionBusiness`, `Service`, `AggregateRating`, `Review`, `FAQPage`, `ImageObject`.
+* **Contenido**: 800–1.200 palabras por servicio/ciudad; incluir permisos, plazos, materiales, casos y CTA múltiples.
+
+**Ejemplo JSON‑LD (mínimo)**
+
+```html
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"HomeAndConstructionBusiness",
+ "name":"Reformas [Marca]",
+ "url":"https://www.marca.es",
+ "telephone":"+34 6XX XXX XXX",
+ "areaServed":[{"@type":"City","name":"[Ciudad]"}],
+ "address":{"@type":"PostalAddress","addressLocality":"[Ciudad]","addressRegion":"[Provincia]","postalCode":"XXXXX","streetAddress":"C/ [Dirección]"},
+ "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"19:00"}],
+ "priceRange":"€€",
+ "serviceType":["Reformas integrales","Cocinas","Baños","Fachadas"]
+}
+</script>
+```
+
+---
+
+## 3) Web que convierte (Semanas 3–6)
+
+**3.1 UX de conversión**
+
+* **Encima del pliegue:** titular beneficio + prueba social (rating, nº obras, seguros) + 2 CTAs: **Llamar** y **WhatsApp**.
+* **Formulario de pre‑cualificación** (≤ 10 campos):
+
+  * Tipo de proyecto, ubicación (CP), **rango presupuesto**, fecha deseada, ¿planos? ¿permiso? fotos, nombre, email, teléfono, preferencia contacto.
+* **Calendly** (o propio) para “visita/medición” si procede.
+
+**3.2 Contenidos “sales‑enablement”**
+
+* Página “Presupuesto y plazos” con proceso paso a paso.
+* **Casos** (estructura): reto → solución → resultado (tiempo, costes, fotos 3‑6) → testimonio.
+* **Lead magnet**: “Guía de 12 errores en una reforma de [cocina/baño] y cómo evitarlos” (PDF de 6–8 págs).
+* “Permisos y licencias en [Ciudad]” (tracción SEO + autoridad).
+
+**3.3 Performance y técnica**
+
+* CLS < 0.1, INP < 200 ms, LCP < 2,5 s.
+* Imágenes AVIF/WebP + `<img loading="lazy">` + `sizes` + `srcset`.
+* Mapa de redirecciones 301, canonical, `robots.txt`, `sitemap.xml`.
+* Auditorías semanales: Lighthouse, PageSpeed, GSC (Cobertura/Experiencia).
+
+---
+
+## 4) Activación de demanda (Semanas 4–12 y continuo)
+
+**4.1 Google Ads (baja intención → alta intención)**
+
+* **Search** con SKAGs ligeros: “reformas integrales [ciudad]”, “reforma baño [ciudad]”, “empresas de reformas” (exacta + amplia con señales).
+* Landing por servicio, extensiones (ubicación, llamada, imágenes).
+* **PMax Local** con activos propios (fotos reales) para captar Map Pack/Maps.
+* **Negativas**: “barata”, “empleo”, “cursos”, “bricolaje”, “IKEA”, etc.
+* **Medición** con Consent Mode v2 y conversiones de llamada/WhatsApp. ([Google Help][1])
+
+**4.2 Local Services Ads (si disponible en tu vertical/ciudad)**
+
+* Requiere verificación de negocio, licencias y seguros; **screening** específico para España. Úsalos si están activos en tu vertical/área. ([Google Help][7])
+
+**4.3 Meta Ads (FB/IG) – demanda latente**
+
+* Creatividades “antes‑después” (carrusel/reel) con prueba social; objetivos Leads o Mensajes.
+* Segmentación: 25–65+, radio 30 km, afinidades hogar, propietarios/reciente mudanza.
+
+**4.4 Remarketing**
+
+* 30/90 días web + visitantes GBP (via PMax) + video views. Ofrece mini‑auditoría gratis o checklist permisos.
+
+---
+
+## 5) Automatización comercial y experiencia (desde Semana 4)
+
+**5.1 Flujo de lead (SOP)**
+
+1. Lead entra (form/teléfono/WhatsApp) → webhook a CRM.
+2. Auto‑respuesta instantánea por WhatsApp/email con agenda/CTA.
+3. Llamada en < 5 min (horario) o SMS fuera de horario + slot para mañana.
+4. Cualificación (BANT light): presupuesto, zona, fecha, tipo de vivienda.
+5. Visita/medición programada (si aplica).
+6. Presupuesto en 48–72 h con opciones A/B (bueno/mejor).
+7. Seguimiento automatizado: +2, +7, +14 días.
+8. Cierre y onboarding obra.
+9. Post‑obra: encuesta NPS + solicitud reseña + programa de referidos (cheque Amazon/ descuento).
+
+**5.2 Documentos y herramientas**
+
+* **Propuestas**: PandaDoc/Qwilr/Notion con fotos, garantías, plazos, alcance.
+* **E‑firma**: DocuSign/Adobe Sign.
+* **Pagos**: TPV virtual del banco, Bizum Empresa, Stripe; **Tap to Pay on iPhone** si operáis con iOS y proveedor compatible (referenciado por Apple Business Connect). ([businessconnect.apple.com][8])
+* **Gestión de obra**: PlanRadar/Buildertrend/monday.com; evidencia fotográfica diaria (Drive/Photos) y reporte semanal al cliente.
+
+**5.3 Automatizaciones (ejemplos)**
+
+* Si `lead.status = Presupuesto enviado` y `sin respuesta 7 días` → WhatsApp + email con CTA de dudas.
+* Si `obra = finalizada` → secuencia reseña: WhatsApp (24 h) → email (3 días) → recordatorio (10 días).
+* Si `lead perdido = precio` → 45 días envía guía “Cómo comparar presupuestos”.
+
+---
+
+## 6) Contenidos y calendario editorial (90 días)
+
+**6.1 Blog/Guías (pendiente de backend)**
+
+* “Coste real de una reforma de baño 2025 en [Ciudad] (desglose por partidas)”.
+* “Permisos para reforma en comunidad de propietarios en [Ciudad]”.
+* “Materiales que abaratan sin perder calidad (casos reales)”.
+
+**6.2 Portfolio (4/mes)**
+
+* Antes‑después + 200–300 palabras + checklist materiales + **“timeline”** (demuestra control de plazos).
+
+**6.3 Social (IG/FB/TikTok)**
+
+* 3 reels/semana: demo, timelapse, tips, “mitos vs realidad”.
+* Historias: progreso de obras, feedback en vivo (con permiso).
+* No dependas de social para leads directos; úsalo como **prueba social** y retargeting.
+
+---
+
+## 7) Medición (desde el día 1)
+
+**7.1 Plan de etiquetado**
+
+* **Eventos GA4**: `generate_lead` (form submit), `call_click`, `whatsapp_click`, `file_download` (guía), `view_promo` (oferta), `appointment_booked`.
+* **UTM** estándar: `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`.
+
+  * Ej.: `utm_source=google&utm_medium=cpc&utm_campaign=baño-ciudad&utm_content=antes-despues`.
+
+**7.2 KPIs por etapa**
+
+* **Visit→Lead** ≥ 7–12%.
+* **Lead→Cualificado** ≥ 60–75%.
+* **Cualificado→Presupuesto** ≥ 80–90%.
+* **Presupuesto→Ganado** ≥ 30–45%.
+* **CPA** por canal y **payback** (días).
+* **Valor vida (LTV)** + **Referral rate**.
+
+**7.3 Dashboard (Looker Studio)**
+
+* Pestañas: Resumen (CPA, ROAS, margen), SEO (GSC: impresiones/clicks por servicio/ciudad), Ads (búsquedas términos + negative insights), CRM (tasa de cierre por comercial/servicio), Reputación (nº reseñas/rating por mes).
+
+---
+
+## 8) Legal y privacidad (Checklist accionable)
+
+* **AEPD Cookies**: banner con denegar/aceptar igual visibles; no cargar GA4/Ads hasta consentimiento; segunda capa clara (tipos, terceros, tiempos). ([AEPD][2])
+* **Consent Mode v2** implementado en EU/EEE. ([Google Help][1])
+* **Política de privacidad**: base jurídica, finalidades, cesiones (CRM, WhatsApp, email), derechos ARSOPL, DPO si aplica.
+* **LSSI**: datos del prestador (NIF, domicilio, contacto, registro/epígrafe), precios con impuestos si publicas tarifas.
+* **E‑factura / Verifactu**: vigila calendario oficial y elige software compatible; los plazos dependen de reglamento y tamaño (ver notas 2025). ([Cinco Días][5])
+
+---
+
+## 9) Roadmap por fases (con dedicación y presupuesto orientativo)
+
+**Fase A (Días 1–30) – Fundaciones**
+
+* Estrategia y mensajes, identidad básica, dominio/email/seguridad, **web MVP** (Home + 4 servicios + Contacto), **GBP**, **Apple Business Connect**, **GA4 + Consent Mode v2**, **CRM** y automatizaciones mínimas, primera campaña Search pequeña.
+* **Dedicación**: 40–60 h. **Coste**: 600–1.500 € (herramientas) + ads 500–1.500 €. ([Apple][4])
+
+**Fase B (Días 31–60) – Escala local**
+
+* Ampliar servicios y páginas por ciudad, portfolio, blog/guías (cuando haya backend), citaciones, campaña PMax Local, remarketing, máquina de reseñas, Looker Studio.
+* **Ads**: 1.000–3.000 €/mes según demanda.
+
+**Fase C (Días 61–90) – Optimización**
+
+* Test A/B de landings, negativas en Search, automatizaciones de follow‑up, partnership con arquitectos/administradores de fincas, PR local (“antes‑después” de alto impacto).
+
+**Fase D (90–180 días) – Aceleración**
+
+* Evaluar **Local Services Ads** si aplican en tu vertical/área (screening/licencias).
+* Expandir a nuevas ciudades con páginas únicas y casos locales. ([Google Help][7])
+
+---
+
+## 10) Playbooks y plantillas
+
+**10.1 Copys clave (ejemplos)**
+
+* **Home/Hero:** “Reformas integrales en [Ciudad] con plazos garantizados. Presupuesto en 72 h. Seguro RC y 2 años de garantía.”
+* **CTA:** “Pide presupuesto” / “Háblanos por WhatsApp”.
+
+**10.2 Formulario de pre‑cualificación (campos recomendados)**
+
+* `tipo_proyecto` (select), `cp`, `metros_aprox`, `presupuesto_estimado` (rango), `cuando` (0–3 / 3–6 / >6 meses), `fotos` (upload), `nombre`, `email`, `tel`, `preferencia_contacto`.
+
+**10.3 Respuesta automática (email/WhatsApp)**
+
+> “¡Gracias por contactar con [Marca]! Para darte un presupuesto ajustado necesitamos una breve visita de 20–30 min. Puedes reservar aquí [link]. Si lo prefieres, responde a este mensaje.”
+
+**10.4 Secuencia de seguimiento (presupuesto enviado)**
+
+* Día 2: “¿Has podido revisarlo?”
+* Día 7: Caso similar + fotos.
+* Día 14: Oferta limitada (p.ej., mejora de materiales o pequeño extra).
+
+**10.5 Gestión de reseñas negativas**
+
+* 0–4 h: responder con empatía + mover a canal privado + solución concreta.
+* Tras resolución: solicita al cliente que actualice reseña.
+
+**10.6 UTM & nomenclaturas**
+
+* Campañas: `servicio-ciudad-objetivo` (ej., `bano-madrid-search`).
+* Contenidos: `antes-despues`, `testimonio`, `portfolio-cocina-001`.
+
+---
+
+## 11) SEO técnico y seguridad (lista de verificación)
+
+* HTTPS forzado + HSTS.
+* `sitemap.xml` auto + `robots.txt` (permitir assets).
+* Canonical correcto; no indexar páginas de agradecimiento.
+* Lazy‑load de imágenes y iframes; compresión Brotli; cache headers.
+* Backups diarios + restauración probada.
+* Revisión mensual de plugins/deps.
+
+---
+
+## 12) Qué necesitas tener listo (inputs de negocio)
+
+* **Licencias/seguros** (para web y GBP).
+* **Fotos reales** (mín. 100): exterior, interior, procesos, equipo, antes‑después.
+* **Casos** (mín. 6): descripción, metros, materiales, tiempo, coste (si quieres), testimonio.
+* **Políticas** (privacidad, cookies, legal) y contratos/garantías.
+* **Pricing guía** (rango por servicio) para cualificar.
+
+---
+
+## 13) Riesgos comunes y cómo evitarlos
+
+* **Leads basura por formularios genéricos** → pre‑cualificación y rangos de presupuesto obligatorios; honeypot + reCAPTCHA/hCaptcha.
+* **GBP sin actividad** → fotos, posts y respuestas cada semana; responde reseñas <48 h.
+* **CPA disparado** → negativas cada 72 h, QS con landings por servicio, programa de referidos.
+* **Incumplimientos cookies/consent** → CMP compatible, revisión trimestral. ([AEPD][2])
+* **Herramientas no compatibles con e‑factura** → elige software homologable y con roadmap Verifactu/e‑factura; revisa calendario oficial antes de cerrar. ([Cinco Días][5])
+
+---
+
+## 14) Checklist maestro (corta y práctica)
+
+* [ ] Dominio, Workspace/O365, SPF/DKIM/DMARC.
+* [ ] Web MVP (Home, 4 servicios, Contacto) con Core Web Vitals OK.
+* [ ] **GA4 + Consent Mode v2 + CMP**. ([Google Help][1])
+* [ ] **GBP** completo (categorías, servicio, fotos, posts). ([Google Help][3])
+* [ ] **Apple Business Connect** listo. ([Apple][4])
+* [ ] CRM con pipeline + automatizaciones (WhatsApp/email).
+* [ ] Campañas Search (3–6 grupos), remarketing, PMax Local.
+* [ ] Máquina de reseñas en marcha (SOP).
+* [ ] 6 casos + 2 guías publicadas.
+* [ ] Dashboard Looker (CPA, tasa cierre, reseñas).
+* [ ] Revisión normativa: cookies/LSSI, e‑factura/Verifactu. ([AEPD][2])
+
+---
+
+### Cierro con un **paquete de entregables** que puedes construir desde ya
+
+1. **Brief de posicionamiento** (1‑página).
+2. **Mapa de keywords** por servicio/ciudad.
+3. **Sitemap** con wireframes low‑fi.
+4. **Plantilla de landing** (hero, trust, casos, FAQ, CTA).
+5. **Plan de medición** (eventos GA4 + UTMs + Consent Mode v2). ([Google Help][1])
+6. **SOPs**: respuesta rápida, cualificación, visita técnica, envío de presupuesto, follow‑up, solicitud de reseñas.
+7. **Dashboard** (Looker) con definiciones de métricas.
+
+---
+
+Si me dices **ciudad y servicios prioritarios**, te hago **la versión aterrizada**: estructura exacta del sitio, keyword set local, planteamiento de campañas con estimaciones de volumen/CPA y un calendario editorial de 90 días. Mientras, con este plan puedes ejecutar “de cero a competitivo” con confianza y foco.
+
+[1]: https://support.google.com/google-ads/answer/14505993?hl=en&utm_source=chatgpt.com "Adapt to privacy and regulatory changes with consent mode"
+[2]: https://www.aepd.es/guias/guia-cookies.pdf?utm_source=chatgpt.com "Guía sobre el uso de las cookies"
+[3]: https://support.google.com/business/answer/9157481?hl=en&utm_source=chatgpt.com "Manage your service areas for service-area & hybrid ..."
+[4]: https://www.apple.com/es/business/connect/?utm_source=chatgpt.com "Business Connect - Empresas"
+[5]: https://cincodias.elpais.com/economia/2025-02-26/claves-de-la-nueva-normativa-tributaria-cuando-sera-obligatoria-la-factura-electronica-cuales-son-los-plazos.html?utm_source=chatgpt.com "Claves de la nueva normativa tributaria: ¿Cuándo será obligatoria la factura electrónica? ¿Cuáles son los plazos?"
+[6]: https://www.acelerapyme.gob.es/kit-digital?utm_source=chatgpt.com "Kit Digital"
+[7]: https://support.google.com/localservices/answer/12174778?co=GENIE.CountryCode%3DES&hl=en&utm_source=chatgpt.com "Business screening and verification requirements - Spain"
+[8]: https://businessconnect.apple.com/?utm_source=chatgpt.com "Apple Business Connect - Marketing Tools for Business Owners"

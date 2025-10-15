@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de administración | CONSTRUCCIONES Y REFORMAS JR</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&family=Source+Sans+3:wght@400;500;600&display=swap">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="../assets/img/branding/logo-header.png" alt="CONSTRUCCIONES Y REFORMAS JR" loading="lazy">
+      <div class="brand-meta">
+        <strong>CONSTRUCCIONES Y REFORMAS JR</strong>
+        <span>Panel de facturación</span>
+      </div>
+    </div>
+    <nav>
+      <button class="nav-link active" data-section="overview">Panel</button>
+      <button class="nav-link" data-section="invoicing">Facturación</button>
+      <button class="nav-link" data-section="settings">Preferencias</button>
+    </nav>
+    <footer class="sidebar-footer">
+      <p>Los datos se guardan únicamente en este navegador. Exporta o imprime los documentos antes de limpiar el historial.</p>
+    </footer>
+  </aside>
+
+  <main class="content">
+    <section id="overview" class="section active">
+      <header class="section-header">
+        <h1>Resumen general</h1>
+        <p>Controla tu facturación sin depender de un backend. Todo se procesa en local y puedes exportar a PDF en un clic.</p>
+      </header>
+      <div class="cards-grid">
+        <article class="card metrics-card">
+          <h2>Resumen de actividad</h2>
+          <ul class="metrics metrics-panel">
+            <li>
+              <span class="metrics-label">Último documento</span>
+              <strong id="metric-last-number">—</strong>
+              <span id="metric-last-status" class="badge-status">Sin datos</span>
+            </li>
+            <li>
+              <span class="metrics-label">Importe total</span>
+              <strong id="metric-last-total">—</strong>
+              <small id="metric-last-date">Sin guardar</small>
+            </li>
+            <li>
+              <span class="metrics-label">Documentos guardados</span>
+              <strong id="metric-history-count">0</strong>
+              <small id="metric-history-caption">Sin historial todavía</small>
+            </li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2>Flujo recomendado</h2>
+          <ol class="checklist">
+            <li>Rellena los datos de empresa y cliente.</li>
+            <li>Añade partidas y comprueba los totales.</li>
+            <li>Previsualiza el documento y ajústalo.</li>
+            <li>Guarda en local y exporta a PDF para entregar.</li>
+          </ol>
+          <p class="note">El contador automático se actualiza cada vez que guardas un documento. Puedes personalizar prefijo y secuencia en “Preferencias”.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="invoicing" class="section">
+      <header class="section-header">
+        <h1>Generador de presupuestos y facturas</h1>
+        <p>Completa la plantilla, guarda versiones en local y exporta el PDF listo para enviar. Todos los cálculos se realizan en tiempo real.</p>
+      </header>
+
+      <div class="invoice-grid">
+        <form class="card form" id="invoice-form" autocomplete="off">
+          <div class="form-section">
+            <header class="section-subhead">
+              <h2>Datos del documento</h2>
+            </header>
+            <div class="grid grid-4">
+              <label>Tipo
+                <select id="doc-type">
+                  <option value="presupuesto">Presupuesto</option>
+                  <option value="factura">Factura</option>
+                  <option value="proforma">Factura proforma</option>
+                </select>
+              </label>
+              <label>Estado
+                <select id="doc-status">
+                  <option value="borrador">Borrador</option>
+                  <option value="emitida">Emitida</option>
+                  <option value="pagada">Pagada</option>
+                  <option value="cancelada">Anulada</option>
+                </select>
+              </label>
+              <label>Número
+                <input type="text" id="doc-number" value="">
+              </label>
+              <label>Serie / Prefijo
+                <input type="text" id="doc-series" placeholder="Opcional">
+              </label>
+            </div>
+            <div class="grid grid-4">
+              <label>Fecha de emisión
+                <input type="date" id="issue-date">
+              </label>
+              <label>Fecha de vencimiento
+                <input type="date" id="due-date">
+              </label>
+              <label>Moneda
+                <select id="currency">
+                  <option value="EUR">EUR · Euro</option>
+                  <option value="USD">USD · Dólar</option>
+                  <option value="GBP">GBP · Libra</option>
+                </select>
+              </label>
+              <label>Sujeto a retención
+                <select id="retention-flag">
+                  <option value="no">No</option>
+                  <option value="si">Sí</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <header class="section-subhead">
+              <h2>Empresa</h2>
+            </header>
+            <div class="grid grid-2">
+              <label>Nombre comercial
+                <input type="text" id="company-name" value="CONSTRUCCIONES Y REFORMAS JR">
+              </label>
+              <label>NIF / CIF
+                <input type="text" id="company-tax" value="12345678A">
+              </label>
+            </div>
+            <div class="grid grid-2">
+              <label>Dirección
+                <input type="text" id="company-address" value="Servicio sin sede física · Desplazamiento a obra">
+              </label>
+              <label>Contacto
+                <input type="text" id="company-contact" value="hola@construccionesjuan.es · +34 672 54 07 39">
+              </label>
+            </div>
+            <label>Resumen interno (opcional)
+              <input type="text" id="internal-reference" placeholder="Ej. Reforma integral ático · Proyecto 2025-04">
+            </label>
+          </div>
+
+          <div class="form-section">
+            <header class="section-subhead">
+              <h2>Cliente</h2>
+            </header>
+            <div class="grid grid-2">
+              <label>Nombre / Empresa
+                <input type="text" id="client-name" placeholder="Nombre del cliente">
+              </label>
+              <label>NIF / CIF
+                <input type="text" id="client-tax" placeholder="Identificación fiscal">
+              </label>
+            </div>
+            <div class="grid grid-2">
+              <label>Dirección
+                <input type="text" id="client-address" placeholder="Dirección completa">
+              </label>
+              <label>Contacto
+                <input type="text" id="client-contact" placeholder="Email · Teléfono">
+              </label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <header class="section-subhead">
+              <h2>Descripción del proyecto</h2>
+            </header>
+            <textarea id="project-notes" rows="3" placeholder="Breve resumen del alcance, estado actual y objetivos de la reforma."></textarea>
+          </div>
+
+          <div class="form-section">
+            <header class="section-subhead header-inline">
+              <h2>Partidas</h2>
+              <button type="button" class="btn btn-secondary" data-action="add-item">Añadir partida</button>
+            </header>
+            <div class="table-wrapper">
+              <table class="items-table" aria-label="Partidas del documento">
+                <thead>
+                  <tr>
+                    <th scope="col">Concepto</th>
+                    <th scope="col">Unidad</th>
+                    <th scope="col">Cantidad</th>
+                    <th scope="col">P. Unitario</th>
+                    <th scope="col">Dto. (%)</th>
+                    <th scope="col">Total</th>
+                    <th scope="col" class="actions">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="items-body">
+                  <tr>
+                    <td><input type="text" value="Demoliciones controladas"></td>
+                    <td><input type="text" value="m²"></td>
+                    <td><input type="number" min="0" step="0.01" value="20"></td>
+                    <td><input type="number" min="0" step="0.01" value="35"></td>
+                    <td><input type="number" min="0" step="0.01" value="0"></td>
+                    <td class="col-total">700,00 €</td>
+                    <td class="actions"><button type="button" class="btn-icon" data-action="remove">✕</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <header class="section-subhead">
+              <h2>Totales</h2>
+            </header>
+            <div class="totals">
+              <div class="grid grid-3 compact">
+                <label>IVA (%)
+                  <input type="number" id="tax-rate" value="21" min="0" max="100" step="0.1">
+                </label>
+                <label>Retención IRPF (%)
+                  <input type="number" id="retention-rate" value="0" min="0" max="30" step="0.1">
+                </label>
+                <label>Recargo de equivalencia (%)
+                  <input type="number" id="surcharge-rate" value="0" min="0" max="15" step="0.1">
+                </label>
+              </div>
+              <ul>
+                <li><span>Base imponible</span><strong id="base-amount">700,00 €</strong></li>
+                <li><span>IVA</span><strong id="tax-amount">147,00 €</strong></li>
+                <li><span>Recargo equivalencia</span><strong id="surcharge-amount">0,00 €</strong></li>
+                <li><span>Retención</span><strong id="retention-amount">0,00 €</strong></li>
+                <li class="total"><span>Total documento</span><strong id="grand-total">847,00 €</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <header class="section-subhead">
+              <h2>Notas y condiciones</h2>
+            </header>
+            <label>Condiciones de pago
+              <textarea id="payment-terms" rows="3" placeholder="Ej. 50% al iniciar, 25% a mitad y 25% a la entrega. Detalla variaciones si aplica.">Pago 50% antes de iniciar, 25% a mitad de obra y 25% al finalizar. Oferta válida 30 días.</textarea>
+            </label>
+            <label>Observaciones adicionales
+              <textarea id="footer-notes" rows="3" placeholder="Garantías, exclusiones, recordatorios para el cliente."></textarea>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn" data-action="preview">Previsualizar</button>
+            <button type="button" class="btn btn-secondary" data-action="save-local">Guardar en local</button>
+            <button type="button" class="btn btn-secondary" data-action="new-document">Nuevo documento</button>
+            <button type="button" class="btn btn-secondary" data-action="print">Imprimir</button>
+            <button type="button" class="btn" data-action="export-pdf">Exportar PDF</button>
+          </div>
+          <p class="note">Los datos del formulario se guardan automáticamente como borrador si activas la opción en Preferencias.</p>
+        </form>
+
+        <aside class="card history-panel" id="history-panel">
+          <header class="history-header">
+            <h2>Historial local</h2>
+            <div class="history-controls">
+              <select id="history-filter">
+                <option value="all">Todos</option>
+                <option value="borrador">Borradores</option>
+                <option value="emitida">Emitidas</option>
+                <option value="pagada">Pagadas</option>
+                <option value="cancelada">Anuladas</option>
+              </select>
+              <button type="button" class="btn btn-secondary" data-action="clear-history">Vaciar</button>
+            </div>
+          </header>
+          <p class="note">Tus documentos guardados se almacenan en este navegador. Puedes abrirlos, clonarlos o eliminarlos cuando quieras.</p>
+          <ul class="history-list" id="history-list">
+            <li class="history-empty">Todavía no hay documentos guardados.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="card output" id="invoice-output">
+        <header>
+          <h2>Previsualización</h2>
+          <div class="output-actions">
+            <button class="btn btn-secondary" data-action="copy-html">Copiar HTML</button>
+          </div>
+        </header>
+        <div id="preview-container" class="preview">
+          <p>Rellena el formulario y pulsa “Previsualizar” para generar el documento.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings" class="section">
+      <header class="section-header">
+        <h1>Preferencias y ayuda</h1>
+        <p>Configura el comportamiento del panel, gestiona la numeración automática y revisa buenas prácticas antes de enviar la documentación al cliente.</p>
+      </header>
+      <div class="cards-grid">
+        <article class="card">
+          <h2>Preferencias generales</h2>
+          <div class="grid grid-2">
+            <label>Guardado automático
+              <select id="pref-autosave">
+                <option value="on">Activado</option>
+                <option value="off">Desactivado</option>
+              </select>
+            </label>
+            <label>Formato numérico
+              <select id="pref-number-format">
+                <option value="es-ES">Español (es-ES)</option>
+                <option value="en-GB">Inglés (en-GB)</option>
+                <option value="en-US">Inglés (en-US)</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid grid-2">
+            <label>Moneda por defecto
+              <select id="pref-default-currency">
+                <option value="EUR">EUR · Euro</option>
+                <option value="USD">USD · Dólar</option>
+                <option value="GBP">GBP · Libra</option>
+              </select>
+            </label>
+            <label>Prefijo de numeración
+              <input type="text" id="pref-prefix" value="P-">
+            </label>
+          </div>
+          <div class="grid grid-2">
+            <label>Siguiente correlativo
+              <input type="number" id="pref-sequence" min="1" value="1">
+            </label>
+            <div class="pref-actions">
+              <button type="button" class="btn btn-secondary" data-action="reset-prefs">Restablecer preferencias</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <h2>Recomendaciones</h2>
+          <ul class="checklist">
+            <li>Revisa los datos fiscales de cliente y empresa antes de emitir.</li>
+            <li>Incluye en “Condiciones de pago” cualquier cláusula acordada.</li>
+            <li>Exporta a PDF justo antes de enviar para asegurar que el contenido es el definitivo.</li>
+            <li>Guarda una copia local (PDF o JSON) para tu contabilidad.</li>
+          </ul>
+          <p class="note">Este panel es estático. Si borras la caché del navegador se perderán los datos guardados en local.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/admin.js" defer></script>
+</body>
+</html>

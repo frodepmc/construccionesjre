@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto | CONSTRUCCIONES Y REFORMAS JR</title>
+  <meta name="description" content="Contacta con CONSTRUCCIONES Y REFORMAS JR. Agenda una visita técnica gratuita en Badajoz y recibe tu presupuesto de reforma en 48 horas.">
+  <link rel="canonical" href="https://www.construccionesjuan.es/contacto.html">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&family=Source+Sans+3:wght@400;500;600&display=swap">
+</head>
+<body>
+  <div class="top-bar">
+    <span>☎︎ Atención inmediata: <a href="tel:+34672540739">+34 672 54 07 39</a></span>
+    <span>Seguro de responsabilidad civil vigente</span>
+    <span>Visita técnica gratuita en 24 h</span>
+  </div>
+  <header>
+    <div class="navbar">
+      <a class="brand brand--header" href="index.html"><img src="assets/img/branding/logo-header.png" alt="CONSTRUCCIONES Y REFORMAS JR" loading="lazy"></a>
+      <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+      <nav class="nav-links">
+        <a href="index.html#servicios">Servicios</a>
+        <a href="portfolio/index.html">Casos reales</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="presupuesto-plazos.html">Presupuesto</a>
+        <a href="contacto.html" class="nav-cta">Solicitar visita</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="breadcrumbs"><a href="index.html">Inicio</a> › Contacto</div>
+        <h1>Agenda tu visita técnica gratuita</h1>
+        <p class="section-lead">Cuéntanos qué necesitas y nuestro equipo te llamará en menos de 5 minutos en horario laboral. Si prefieres, reserva directamente un hueco en nuestra agenda.</p>
+        <div class="grid grid-cols-3">
+          <div class="card">
+            <h2>Formulario de pre-cualificación</h2>
+            <form class="form" data-form="lead">
+              <div class="form-row">
+                <div class="autocomplete">
+                  <label for="contacto-proyecto">Tipo de proyecto*</label>
+                  <input id="contacto-proyecto" class="js-project-autocomplete" name="tipo_proyecto" type="text" placeholder="Ej. Reforma integral de vivienda" autocomplete="off" required>
+                  <div class="autocomplete-list" role="listbox" aria-label="Sugerencias de tipo de proyecto"></div>
+                </div>
+                <div>
+                  <label for="contacto-metros">Metros aproximados</label>
+                  <input id="contacto-metros" name="metros" type="number" min="0" placeholder="Ej. 95">
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label for="contacto-ubicacion">Código postal*</label>
+                  <input id="contacto-ubicacion" name="ubicacion" type="text" minlength="5" maxlength="5" required>
+                </div>
+                <div>
+                  <label for="contacto-presupuesto">Rango de presupuesto*</label>
+                  <select id="contacto-presupuesto" name="presupuesto" required>
+                    <option value="">Selecciona</option>
+                    <option value="Hasta 15.000 €">Hasta 15.000 €</option>
+                    <option value="15.000 € - 30.000 €">15.000 € - 30.000 €</option>
+                    <option value="30.000 € - 60.000 €">30.000 € - 60.000 €</option>
+                    <option value="Más de 60.000 €">Más de 60.000 €</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label for="contacto-fecha">¿Para cuándo?</label>
+                  <select id="contacto-fecha" name="fecha">
+                    <option value="Próximas 4 semanas">Próximas 4 semanas</option>
+                    <option value="2-3 meses">2-3 meses</option>
+                    <option value="3-6 meses">3-6 meses</option>
+                    <option value="+6 meses">+6 meses</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="contacto-planos">¿Tienes planos?</label>
+                  <select id="contacto-planos" name="planos">
+                    <option value="No">No</option>
+                    <option value="Sí, PDF">Sí, PDF</option>
+                    <option value="Sí, DWG">Sí, DWG</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label for="contacto-nombre">Nombre*</label>
+                  <input id="contacto-nombre" name="nombre" type="text" required>
+                </div>
+                <div>
+                  <label for="contacto-telefono">Teléfono*</label>
+                  <input id="contacto-telefono" name="telefono" type="tel" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label for="contacto-email">Email*</label>
+                  <input id="contacto-email" name="email" type="email" required>
+                </div>
+                <div>
+                  <label for="contacto-horario">Horario preferido</label>
+                  <select id="contacto-horario" name="horario">
+                    <option value="Mañana">Mañana</option>
+                    <option value="Tarde">Tarde</option>
+                    <option value="Indistinto">Indistinto</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="contacto-mensaje">Cuéntanos más detalles</label>
+                <textarea id="contacto-mensaje" name="mensaje" placeholder="Materiales deseados, urgencia, referencias..."></textarea>
+              </div>
+              <div class="form-consent">
+                <label class="checkbox">
+                  <input type="checkbox" name="consentimiento" required>
+                  <span><span class="consent-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>Autorizo a CONSTRUCCIONES Y REFORMAS JR a contactarme y confirmo que he leído la <a href="legal/politica-privacidad.html">política de privacidad</a>.</span>
+                </label>
+              </div>
+              <button class="btn btn-primary" type="submit">Enviar solicitud</button>
+              <div class="alert-success" role="status" style="display:none"></div>
+              <div class="alert-error" role="alert" style="display:none"></div>
+            </form>
+          </div>
+          <div class="card">
+            <h2>Reserva directa</h2>
+            <p>Si prefieres elegir hora, utiliza nuestra agenda y bloquea un hueco de 30 minutos con un project manager.</p>
+            <a class="btn btn-primary" href="#" aria-disabled="true">Agenda (próximamente)</a>
+            <div class="notice">
+              <strong>Respuesta en menos de 5 minutos.</strong>
+              <p>Si nos contactas fuera de horario laboral, te llamaremos a primera hora del día siguiente.</p>
+            </div>
+            <div class="contact-options">
+              <a href="tel:+34672540739">Llámanos <span>De lunes a viernes · 09:00 - 19:00</span></a>
+              <a href="https://wa.me/34672540739?text=Quiero%20info%20para%20una%20reforma">WhatsApp <span>Respuesta media 3 minutos</span></a>
+              <a href="mailto:hola@construccionesjuan.es">Email <span>hola@construccionesjuan.es</span></a>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Zona de servicio</h2>
+            <p>Nos desplazamos con flota propia por toda la provincia de Badajoz.</p>
+            <p>No contamos con oficina de atención al público: las reuniones se realizan en la obra o en el domicilio del cliente.</p>
+            <p>Agenda tu visita técnica por teléfono, WhatsApp o email y nos coordinamos donde necesites.</p>
+          </div>
+        </div>
+        <div class="image-grid">
+          <figure>
+            <img src="assets/img/gallery/hero-van.jpg" alt="Furgoneta corporativa de CONSTRUCCIONES Y REFORMAS JR" loading="lazy">
+            <figcaption>Nos desplazamos con vehículos rotulados para aportar imagen y control en cada intervención.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <h2>Preguntas frecuentes</h2>
+        <div class="faq">
+          <div class="faq-item">
+            <h3>¿Cuál es el siguiente paso tras enviar el formulario?</h3>
+            <p>Te llamaremos para validar detalles clave (presupuesto, plazos, ubicación) y programar la visita técnica. Tras la visita recibirás dos propuestas en un máximo de 72 horas.</p>
+          </div>
+          <div class="faq-item">
+            <h3>¿Qué documentación debo preparar?</h3>
+            <p>Planos si los tienes, escrituras o datos catastrales, y un listado de necesidades imprescindibles. Si se trata de comunidad, datos del administrador.</p>
+          </div>
+          <div class="faq-item">
+            <h3>¿Trabajáis fines de semana?</h3>
+            <p>Solo en casos de urgencia o trabajos críticos pactados. Nuestro horario habitual es de lunes a viernes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <div>
+        <a class="brand brand--footer" href="index.html"><img src="assets/img/branding/logo-footer.png" alt="CONSTRUCCIONES Y REFORMAS JR" loading="lazy"></a>
+        <p>Reformas integrales y obra nueva en Badajoz coordinando colaboradores especializados, con control de plazos y comunicación transparente.</p>
+      </div>
+      <div class="footer-contact">
+        <strong>Contacto</strong>
+        <a href="tel:+34672540739">+34 672 54 07 39</a>
+        <a href="mailto:hola@construccionesjuan.es">hola@construccionesjuan.es</a>
+        <span>Lunes a viernes · 09:00 - 19:00</span>
+      </div>
+      <div>
+        <strong>Accesos directos</strong>
+        <p><a href="index.html#servicios">Servicios</a></p>
+        <p><a href="portfolio/index.html">Portfolio</a></p>
+        <p><a href="presupuesto-plazos.html">Proceso</a></p>
+      </div>
+      <div>
+        <strong>Zona de servicio</strong>
+        <p>Trabajamos en toda la provincia de Badajoz con desplazamiento directo a la obra.</p>
+        <p>Concertamos la visita técnica en el lugar de la reforma.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> CONSTRUCCIONES Y REFORMAS JR. Todos los derechos reservados.</span>
+      <div>
+        <a href="legal/aviso-legal.html">Aviso Legal</a> ·
+        <a href="legal/politica-privacidad.html">Privacidad</a> ·
+        <a href="legal/politica-cookies.html">Cookies</a>
+      </div>
+    </div>
+  </footer>
+  <div class="banner-consent" role="dialog" aria-live="polite">
+    <p>Utilizamos cookies para analizar el rendimiento y ofrecerte una experiencia personalizada. Puedes aceptar o rechazar las cookies opcionales.</p>
+    <div class="banner-actions">
+      <button class="reject" type="button">Rechazar</button>
+      <button class="accept" type="button">Aceptar</button>
+    </div>
+  </div>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
